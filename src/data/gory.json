@@ -12038,6 +12038,76 @@
         "y": 1
       },
       "label": "Расщелина (осмотр)"
+    },
+    {
+      "id": "e_0433_back",
+      "kind": "location",
+      "fromLocationId": "loc_zone_ledopad",
+      "fromCell": {
+        "x": 0,
+        "y": 0
+      },
+      "toLocationId": "loc_gory_094",
+      "toCell": {
+        "x": 9,
+        "y": 5
+      }
+    },
+    {
+      "id": "e_img_0501_back",
+      "kind": "location",
+      "fromLocationId": "loc_zone_howling",
+      "fromCell": {
+        "x": 0,
+        "y": 0
+      },
+      "toLocationId": "loc_gory_192",
+      "toCell": {
+        "x": 7,
+        "y": 5
+      }
+    },
+    {
+      "id": "e_0434_back",
+      "kind": "location",
+      "fromLocationId": "loc_zone_most_dvunogih",
+      "fromCell": {
+        "x": 0,
+        "y": 0
+      },
+      "toLocationId": "loc_gory_171",
+      "toCell": {
+        "x": 5,
+        "y": 2
+      }
+    },
+    {
+      "id": "e_img_0502_back",
+      "kind": "location",
+      "fromLocationId": "loc_zone_predgorya",
+      "fromCell": {
+        "x": 0,
+        "y": 0
+      },
+      "toLocationId": "loc_gory_206",
+      "toCell": {
+        "x": 9,
+        "y": 5
+      }
+    },
+    {
+      "id": "e_img_0503_back",
+      "kind": "location",
+      "fromLocationId": "loc_zone_vysokogorye",
+      "fromCell": {
+        "x": 0,
+        "y": 0
+      },
+      "toLocationId": "loc_gory_094",
+      "toCell": {
+        "x": 2,
+        "y": 2
+      }
     }
   ]
 }
