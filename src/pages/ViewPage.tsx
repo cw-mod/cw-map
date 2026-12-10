@@ -3,6 +3,7 @@ import { Download, Pencil, Share2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AuthorContacts } from '../components/AuthorContacts';
 import { ExportPngButton } from '../components/ExportPngButton';
+import { GameNavigatorButton } from '../components/GameNavigatorButton';
 import { HelpButton } from '../components/HelpButton';
 import { LocationPicker } from '../components/LocationPicker';
 import { MapCanvas } from '../components/MapCanvas';
@@ -326,6 +327,13 @@ export function ViewPage() {
                 />
                 Показывать на карте только маршрут
               </label>
+              {source === DEFAULT_PRESET_ID && (
+                <GameNavigatorButton
+                  fromId={fromId}
+                  toId={toId}
+                  toLabel={toLabel}
+                />
+              )}
               <ol className="mt-2 flex flex-col gap-1">
                 {path.locationIds.map((id, i) => {
                   const loc = map.locations.find((l) => l.id === id);
