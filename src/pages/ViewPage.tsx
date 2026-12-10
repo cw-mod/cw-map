@@ -39,6 +39,7 @@ export function ViewPage() {
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [shareError, setShareError] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [routeOnly, setRouteOnly] = useState(true);
   const [hasDraft, setHasDraft] = useState(() => Boolean(loadDraft()));
   const { open: panelOpen, setOpen: setPanelOpen, overlay: panelOverlay } =
     useSidePanel('view');
@@ -78,6 +79,22 @@ export function ViewPage() {
     if (!fromId || !toId) return null;
     return shortestPath(map, fromId, toId);
   }, [map, fromId, toId]);
+
+  /** Only the route's locations (and transitions among them), when asked. */
+  const canvasMap = useMemo<CwMap>(() => {
+    if (!routeOnly || !path || path.locationIds.length < 2) return map;
+    const ids = new Set(path.locationIds);
+    return {
+      ...map,
+      name: `${map.name} — маршрут ${path.locationIds[0]}→${path.locationIds[path.locationIds.length - 1]}`,
+      locations: map.locations.filter((l) => ids.has(l.id)),
+      edges: map.edges.filter(
+        (e) =>
+          ids.has(e.fromLocationId) &&
+          (!e.toLocationId || ids.has(e.toLocationId)),
+      ),
+    };
+  }, [map, path, routeOnly]);
 
   const copyToEditor = () => {
     cloneIntoDraft(map);
@@ -222,7 +239,7 @@ export function ViewPage() {
         )}
 
         <MapCanvas
-          map={map}
+          map={canvasMap}
           readOnly
           pathLocationIds={path?.locationIds ?? []}
           pathEdgeIds={path?.edgeIds ?? []}
@@ -301,6 +318,14 @@ export function ViewPage() {
                     ? 'перехода'
                     : 'переходов'}
               </div>
+              <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={routeOnly}
+                  onChange={(e) => setRouteOnly(e.target.checked)}
+                />
+                Показывать на карте только маршрут
+              </label>
               <ol className="mt-2 flex flex-col gap-1">
                 {path.locationIds.map((id, i) => {
                   const loc = map.locations.find((l) => l.id === id);
