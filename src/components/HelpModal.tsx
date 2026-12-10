@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { AUTHOR_CW_URL, AUTHOR_TELEGRAM_URL, AUTHOR_VK_URL } from './AuthorContacts';
+import { NAVIGATOR_SCRIPT_URL } from './GameNavigatorButton';
 
 interface HelpModalProps {
   onClose: () => void;
@@ -109,6 +110,33 @@ export function HelpModal({ onClose }: HelpModalProps) {
               </li>
               <li>
                 Готовые карты на сайте не меняются. Правки остаются у вас.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h4 className="mb-1.5 text-[10px] font-semibold tracking-wide text-gray-400 uppercase">
+              Навигатор для игровой
+            </h4>
+            <ul className="list-disc space-y-1 pl-4">
+              <li>
+                Поставьте{' '}
+                <a
+                  href={NAVIGATOR_SCRIPT_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-gray-800 underline underline-offset-2 hover:text-gray-600"
+                >
+                  userscript навигатора
+                </a>{' '}
+                через Tampermonkey или Violentmonkey.
+              </li>
+              <li>
+                В игровой появится виджет. Выберите в нём, куда идти, или
+                постройте маршрут здесь и нажмите «Вести в игровой».
+              </li>
+              <li>
+                Нужный переход подсветится. Сам скрипт ничего не нажимает.
               </li>
             </ul>
           </section>

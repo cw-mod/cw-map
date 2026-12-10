@@ -1,4 +1,5 @@
-import { Cat, Send } from 'lucide-react';
+import { Cat, Compass, Send } from 'lucide-react';
+import { NAVIGATOR_SCRIPT_URL } from './GameNavigatorButton';
 
 export const AUTHOR_CW_URL = 'https://catwar.su/cat965285';
 export const AUTHOR_TELEGRAM_URL = 'https://t.me/polexka';
@@ -53,6 +54,20 @@ export function AuthorContacts() {
           VK
         </span>
         <span className="hidden @[36rem]:inline">ВКонтакте</span>
+      </a>
+      <span aria-hidden="true" className="mx-0.5 text-gray-300">
+        ·
+      </span>
+      <a
+        href={NAVIGATOR_SCRIPT_URL}
+        target="_blank"
+        rel="noopener"
+        title="Userscript: навигатор для игровой"
+        aria-label="Userscript: навигатор для игровой"
+        className={linkClass}
+      >
+        <Compass className="h-3.5 w-3.5 shrink-0" />
+        <span className="hidden @[36rem]:inline">Навигатор для игровой</span>
       </a>
     </nav>
   );
