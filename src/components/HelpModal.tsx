@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
-import { AUTHOR_CW_URL, AUTHOR_TELEGRAM_URL } from './AuthorContacts';
+import { AUTHOR_CW_URL, AUTHOR_TELEGRAM_URL, AUTHOR_VK_URL } from './AuthorContacts';
 
 interface HelpModalProps {
   onClose: () => void;
@@ -127,7 +127,7 @@ export function HelpModal({ onClose }: HelpModalProps) {
               >
                 профиль CW
               </a>
-              {' или в '}
+              {', '}
               <a
                 href={AUTHOR_TELEGRAM_URL}
                 target="_blank"
@@ -135,6 +135,15 @@ export function HelpModal({ onClose }: HelpModalProps) {
                 className="text-gray-800 underline underline-offset-2 hover:text-gray-600"
               >
                 Telegram
+              </a>
+              {' или '}
+              <a
+                href={AUTHOR_VK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-800 underline underline-offset-2 hover:text-gray-600"
+              >
+                ВКонтакте
               </a>
               .
             </p>
